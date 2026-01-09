@@ -6,10 +6,13 @@ import { Button } from "../ui/button";
 import { ShoppingCart } from "lucide-react";
 import { Sling as Hamburger } from "hamburger-react";
 import { ModeToggle } from "../ui/modalToggle";
+import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
 
 const Header = () => {
   const [isOpen, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const route = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,15 +29,15 @@ const Header = () => {
     };
   }, []);
 
-  console.log(isScrolled);
+  const cartItemsLength = useSelector((state) => state.cart.items?.length);
 
   return (
     <Fragment>
       <div
-        className={`w-full fixed p-4 top-0 right-0 text-gray-700 bg-white transition-[0.2] dark:bg-black ${
+        className={`w-full fixed z-20 top-0 right-0 text-gray-700 bg-white transition-[0.2] dark:bg-black ${
           isScrolled
-            ? "border-b border-zinc-800 dark:border-zinc-400 shadow-lg h-[80]"
-            : "h-[60] border-none"
+            ? "border-b border-zinc-800 dark:border-zinc-400 shadow-lg p-3 "
+            : " border-none bg-transparent px-2 py-1"
         }`}
       >
         <div className="container mx-auto">
@@ -54,13 +57,16 @@ const Header = () => {
 
             <div className="hidden sm:flex items-center gap-3">
               <Button>login</Button>
-              <button className="relative cursor-pointer dark:text-white">
+              <button
+                onClick={() => route.replace("/cart")}
+                className="relative cursor-pointer dark:text-white"
+              >
                 <ShoppingCart
                   className="w-10 h-10 text-black dark:text-white"
                   size={40}
                 />
                 <span className="absolute -top-1.25 -right-1.25 bg-red-600 text-white p-1 rounded-lg  text-[13px]">
-                  5
+                  {cartItemsLength}
                 </span>
               </button>
               <div className="dark:bg-zinc-300 rounded-lg">
@@ -84,7 +90,7 @@ const Header = () => {
                       className="w-10 h-10 text-black dark:text-white"
                     />
                     <span className="absolute -top-1.25 -right-1.25 bg-red-600 text-white p-1 rounded-lg  text-[13px]">
-                      5
+                      {cartItemsLength}
                     </span>
                   </button>
                 </div>
