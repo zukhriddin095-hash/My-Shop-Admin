@@ -1,7 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export default function CTA() {
+  const router = useRouter();
   return (
     <section className="container mx-auto py-24 text-center">
       <motion.h2
@@ -14,6 +16,7 @@ export default function CTA() {
       </motion.h2>
 
       <motion.button
+        onClick={() => router.replace("/cart")}
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}

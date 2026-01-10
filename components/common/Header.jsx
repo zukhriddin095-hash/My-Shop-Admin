@@ -29,7 +29,7 @@ const Header = () => {
     };
   }, []);
 
-  const cartItemsLength = useSelector((state) => state.cart.items?.length);
+  const cartItemsLength = useSelector((state) => state?.cart?.items?.length);
 
   return (
     <Fragment>
@@ -52,11 +52,10 @@ const Header = () => {
             <nav className=" hidden sm:flex dark:text-zinc-300  items-center gap-3.5">
               <Link href="/">Home</Link>
               <Link href="/products">Product</Link>
-              <Link href="/cart">cart</Link>
+              <Link href="/about">About</Link>
             </nav>
 
             <div className="hidden sm:flex items-center gap-3">
-              <Button>login</Button>
               <button
                 onClick={() => route.replace("/cart")}
                 className="relative cursor-pointer dark:text-white"
@@ -65,9 +64,11 @@ const Header = () => {
                   className="w-10 h-10 text-black dark:text-white"
                   size={40}
                 />
-                <span className="absolute -top-1.25 -right-1.25 bg-red-600 text-white p-1 rounded-lg  text-[13px]">
-                  {cartItemsLength}
-                </span>
+                {cartItemsLength > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 bg-red-600 text-white p-1 rounded-lg text-[13px]">
+                    {cartItemsLength}
+                  </span>
+                )}
               </button>
               <div className="dark:bg-zinc-300 rounded-lg">
                 {" "}
@@ -83,9 +84,9 @@ const Header = () => {
             <>
               <div className="absolute top-20 right-6 border border-gray-500 bg-white dark:bg-black shadow-lg rounded-lg p-8 md:p-16 z-20">
                 <div className="flex flex-col items-center gap-6 mb-6">
-                  <Button>login</Button>
                   <button className="relative cursor-pointer">
                     <ShoppingCart
+                      onClick={() => route.replace("/cart")}
                       size={40}
                       className="w-10 h-10 text-black dark:text-white"
                     />
@@ -96,8 +97,8 @@ const Header = () => {
                 </div>
                 <nav className="flex flex-col dark:text-zinc-300  items-center gap-5">
                   <Link href="/">Home</Link>
+                  <Link href="/about">About</Link>
                   <Link href="/products">Product</Link>
-                  <Link href="/cart">cart</Link>
                 </nav>
               </div>
             </>

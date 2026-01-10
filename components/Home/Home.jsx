@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
   return (
     <section className="container mx-auto">
       {/* <Image
@@ -71,6 +73,7 @@ export default function Hero() {
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <button
+            onClick={() => router.replace("/products")}
             className="rounded-xl bg-indigo-600 px-8 py-3 text-base font-semibold text-white
               hover:bg-indigo-700 transition"
           >
@@ -78,6 +81,7 @@ export default function Hero() {
           </button>
 
           <button
+            onClick={() => router.replace("/dashboard")}
             className="rounded-xl border px-8 py-3 text-base font-semibold
               text-zinc-900 border-zinc-300 hover:bg-zinc-100
               dark:text-white dark:border-zinc-700 dark:hover:bg-zinc-800 transition"

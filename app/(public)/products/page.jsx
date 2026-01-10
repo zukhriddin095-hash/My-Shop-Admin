@@ -12,5 +12,5 @@ export default function ProductsPage() {
     dispatch(fetchProducts());
   }, [dispatch]);
 
-  return <ProductsSection products={list} />;
+  return <ProductsSection products={list} loading={loading} />;
 }

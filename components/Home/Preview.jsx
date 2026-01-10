@@ -5,6 +5,7 @@ import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 import { Card, CardContent } from "../ui/card";
 import Autoplay from "embla-carousel-autoplay";
 import { useRef } from "react";
+import { SpinnerButton } from "../common/Loader";
 
 export default function Preview() {
   const plugin = useRef(Autoplay({ delay: 1000, stopOnInteraction: true }));
@@ -36,7 +37,7 @@ export default function Preview() {
               <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                 <Card>
                   <CardContent className="flex aspect-square items-center justify-center p-6">
-                    <span className="text-3xl font-semibold">{index + 1}</span>
+                    <SpinnerButton />
                   </CardContent>
                 </Card>
               </CarouselItem>
